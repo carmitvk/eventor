@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול - אירועים</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <button class="hamburger" id="hamburgerBtn" aria-label="תפריט">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+        <h1>📅 לוח אירועים</h1>
+        <nav class="nav-desktop">
+            <a href="/" class="nav-link">לוח אירועים</a>
+            <a href="/admin" class="nav-link active">ניהול</a>
+        </nav>
+        <nav class="nav-mobile" id="mobileNav">
+            <a href="/login" class="nav-mobile-link"><img src="icons/log-in.svg" class="nav-icon" alt="התחברות"> התחברות</a>
+            <a href="/" class="nav-mobile-link">📅 לוח אירועים</a>
+            <a href="/admin" class="nav-mobile-link" onclick="localStorage.setItem('goToUsers', 'true')">👥 ניהול משתמשים</a>
+            <a href="/admin" class="nav-mobile-link active"><img src="icons/notebook-pen.svg" class="nav-icon" alt="ניהול המערכת"> ניהול המערכת</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Admin Main Screen -->
+        <div id="adminMainScreen" class="admin-main-screen">
+            <h2>ניהול מערכת</h2>
+            <div class="admin-actions">
+                <button id="addEventBtn" class="action-btn">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">הוספת אירוע</span>
+                </button>
+                <button id="viewEventsBtn" class="action-btn">
+                    <span class="btn-icon">📅</span>
+                    <span class="btn-text">אירועים קיימים</span>
+                </button>
+                <button id="manageUsersBtn" class="action-btn">
+                    <span class="btn-icon">👥</span>
+                    <span class="btn-text">ניהול משתמשים</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Add Event Screen (hidden by default) -->
+        <div id="addEventScreen" class="admin-panel" style="display: none;">
+            <button id="backBtn" class="back-btn">חזרה →</button>
+            <h2>יצירת אירוע חדש</h2>
+            
+            <form id="eventForm" class="event-form">
+                <div class="form-group">
+                    <label for="title">כותרת *</label>
+                    <input type="text" id="title" name="title" required placeholder="הכנס כותרת אירוע">
+                </div>
+
+                <div class="form-group">
+                    <label for="owner">בעל האירוע *</label>
+                    <input type="text" id="owner" name="owner" required placeholder="הכנס שם בעל האירוע">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateTime">תאריך ושעה *</label>
+                    <input type="datetime-local" id="dateTime" name="dateTime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">תמונה</label>
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">הערות</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="הכנס הערות נוספות"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">צור אירוע</button>
+            </form>
+
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- Existing Events Screen (hidden by default) -->
+        <div id="eventsListScreen" class="admin-panel" style="display: none;">
+            <button id="backFromEventsBtn" class="back-btn">חזרה →</button>
+            <h2>אירועים קיימים</h2>
+            <div id="eventsListMain" class="events-list"></div>
+        </div>
+
+        <!-- Manage Users Screen (hidden by default) -->
+        <div id="manageUsersScreen" class="admin-panel" style="display: none;">
+            <button id="backFromUsersBtn" class="back-btn">חזרה →</button>
+            <h2>ניהול משתמשים</h2>
+            <div class="admin-actions">
+                <button id="createUserBtn" class="action-btn">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">יצירת משתמש חדש</span>
+                </button>
+                <button id="editUsersBtn" class="action-btn">
+                    <span class="btn-icon">✏️</span>
+                    <span class="btn-text">עריכת משתמשים</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Create User Screen (hidden by default) -->
+        <div id="createUserScreen" class="admin-panel" style="display: none;">
+            <button id="backFromCreateUserBtn" class="back-btn">חזרה →</button>
+            <h2>יצירת משתמש חדש</h2>
+            <form id="userForm" class="event-form">
+                <div class="form-group">
+                    <label for="userName">שם משתמש *</label>
+                    <input type="text" id="userName" name="userName" required placeholder="הכנס שם משתמש">
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">אימייל *</label>
+                    <input type="email" id="userEmail" name="userEmail" required placeholder="הכנס כתובת אימייל">
+                </div>
+                <div class="form-group">
+                    <label for="userRole">תפקיד</label>
+                    <select id="userRole" name="userRole">
+                        <option value="user">משתמש</option>
+                        <option value="admin">מנהל</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="userImage">תמונת פרופיל</label>
+                    <input type="file" id="userImage" name="userImage" accept="image/*">
+                    <div id="userImagePreview" class="image-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>פלטת צבעים</label>
+                    <div class="color-palette-options">
+                        <label class="palette-option">
+                            <input type="radio" name="colorPalette" value="blue" checked>
+                            <span class="palette-preview palette-blue"></span>
+                            <span class="palette-name">כחול</span>
+                        </label>
+                        <label class="palette-option">
+                            <input type="radio" name="colorPalette" value="purple">
+                            <span class="palette-preview palette-purple"></span>
+                            <span class="palette-name">סגול</span>
+                        </label>
+                        <label class="palette-option">
+                            <input type="radio" name="colorPalette" value="pink">
+                            <span class="palette-preview palette-pink"></span>
+                            <span class="palette-name">ורוד</span>
+                        </label>
+                        <label class="palette-option">
+                            <input type="radio" name="colorPalette" value="green">
+                            <span class="palette-preview palette-green"></span>
+                            <span class="palette-name">ירוק</span>
+                        </label>
+                        <label class="palette-option">
+                            <input type="radio" name="colorPalette" value="purple-pink">
+                            <span class="palette-preview palette-purple-pink"></span>
+                            <span class="palette-name">סגול-ורוד</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">צור משתמש</button>
+            </form>
+            <div id="userMessage" class="message"></div>
+        </div>
+
+        <!-- Edit Users Screen (hidden by default) -->
+        <div id="editUsersScreen" class="admin-panel" style="display: none;">
+            <button id="backFromEditUsersBtn" class="back-btn">חזרה →</button>
+            <h2>עריכת משתמשים</h2>
+            <div id="usersListMain" class="events-list">
+                <p style="color: #666; text-align: center;">אין משתמשים במערכת</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

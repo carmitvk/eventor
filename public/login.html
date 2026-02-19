@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <button class="hamburger" id="hamburgerBtn" aria-label="תפריט">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+        <h1>📅 לוח אירועים</h1>
+        <nav class="nav-desktop">
+            <a href="/" class="nav-link">לוח אירועים</a>
+            <a href="/admin" class="nav-link">ניהול</a>
+        </nav>
+        <nav class="nav-mobile" id="mobileNav">
+            <a href="/login" class="nav-mobile-link active"><img src="icons/log-in.svg" class="nav-icon" alt="התחברות"> התחברות</a>
+            <a href="/" class="nav-mobile-link">📅 לוח אירועים</a>
+            <a href="/admin" class="nav-mobile-link" onclick="localStorage.setItem('goToUsers', 'true')">👥 ניהול משתמשים</a>
+            <a href="/admin" class="nav-mobile-link"><img src="icons/notebook-pen.svg" class="nav-icon" alt="ניהול המערכת"> ניהול המערכת</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="login-panel">
+            <h2>🔐 התחברות למערכת</h2>
+            
+            <form id="loginForm" class="event-form">
+                <div class="form-group">
+                    <label for="email">אימייל</label>
+                    <input type="email" id="email" name="email" required placeholder="הכנס כתובת אימייל">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">סיסמה</label>
+                    <input type="password" id="password" name="password" required placeholder="הכנס סיסמה">
+                </div>
+
+                <button type="submit" class="submit-btn">התחבר</button>
+            </form>
+
+            <div id="loginMessage" class="message"></div>
+            
+            <p class="login-note">אין לך חשבון? פנה למנהל המערכת</p>
+        </div>
+    </main>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            const isClickInsideMenu = mobileNav.contains(event.target);
+            const isClickOnHamburger = hamburgerBtn.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnHamburger && mobileNav.classList.contains('active')) {
+                hamburgerBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            }
+        });
+        
+        // Login form submit
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // For now, just show a message (full auth implementation would be added later)
+            const messageDiv = document.getElementById('loginMessage');
+            messageDiv.textContent = 'מערכת ההתחברות בהקמה...';
+            messageDiv.className = 'message info';
+            
+            setTimeout(() => {
+                messageDiv.className = 'message';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

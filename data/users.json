@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1770831647147",
+    "name": "כרמית",
+    "email": "cvk@gmail.com",
+    "role": "user",
+    "colorPalette": "purple-pink",
+    "image": "/uploads/1770831647142-501925847.jpg",
+    "createdAt": "2026-02-11T17:40:47.147Z"
+  },
+  {
+    "id": "1771100166066",
+    "name": "נועה",
+    "email": "noa@gmail.com",
+    "role": "user",
+    "colorPalette": "pink",
+    "image": "/uploads/1771100166037-912851724.jpg",
+    "createdAt": "2026-02-14T20:16:06.066Z"
+  },
+  {
+    "id": "1771100327199",
+    "name": "הודיה",
+    "email": "hodaya@gmail.com",
+    "role": "user",
+    "colorPalette": "purple",
+    "image": "/uploads/1771100327192-122058431.jpg",
+    "createdAt": "2026-02-14T20:18:47.199Z"
+  }
+]

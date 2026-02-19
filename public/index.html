@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לוח אירועים</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header" className="bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-500 text-white shadow-lg">
+        <button class="hamburger" id="hamburgerBtn" aria-label="תפריט">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+        <h1>📅 אירועון</h1>
+        <nav class="nav-desktop">
+            <a href="/" class="nav-link active">לוח אירועים</a>
+            <a href="/admin" class="nav-link">ניהול</a>
+        </nav>
+        <nav class="nav-mobile" id="mobileNav">
+            <a href="/login" class="nav-mobile-link"><img src="icons/log-in.svg" class="nav-icon" alt="התחברות"> התחברות</a>
+            <a href="/" class="nav-mobile-link active">📅 לוח אירועים</a>
+            <a href="/admin" class="nav-mobile-link" onclick="localStorage.setItem('goToUsers', 'true')">👥 ניהול משתמשים</a>
+            <a href="/admin" class="nav-mobile-link"><img src="icons/notebook-pen.svg" class="nav-icon" alt="ניהול המערכת"> ניהול המערכת</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="calendar-header">
+            <button id="prevMonth" class="nav-btn">&lt; Previous</button>
+            <h2 id="currentMonth"></h2>
+            <button id="nextMonth" class="nav-btn">Next &gt;</button>
+        </div>
+
+        <div class="owner-legend" id="ownerLegend"></div>
+
+        <div class="calendar-grid">
+            <div class="day-headers">
+                <div class="day-header">ראשון</div>
+                <div class="day-header">שני</div>
+                <div class="day-header">שלישי</div>
+                <div class="day-header">רביעי</div>
+                <div class="day-header">חמישי</div>
+                <div class="day-header">שישי</div>
+                <div class="day-header">שבת</div>
+            </div>
+            <div id="calendarDays" class="calendar-days"></div>
+        </div>
+    </main>
+
+    <!-- Event Details Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <div id="modalImage"></div>
+            <p><strong> למי המשימה מיועדת:</strong> <span id="modalOwner"></span></p>
+            <p><strong>זמן:</strong> <span id="modalTime"></span></p>
+            <p><strong>הערות:</strong></p>
+            <p id="modalNotes"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Hamburger menu toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (event) => {
+            const isClickInsideMenu = mobileNav.contains(event.target);
+            const isClickOnHamburger = hamburgerBtn.contains(event.target);
+            
+            if (!isClickInsideMenu && !isClickOnHamburger && mobileNav.classList.contains('active')) {
+                hamburgerBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
